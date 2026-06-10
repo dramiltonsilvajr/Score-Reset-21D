@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação de Vitalidade — NeuroReset Metabólico 21D</title>
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --green-mid: #5DCAA5;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --text-light: #9ca3af;
+    --bg: #f9fafb;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --border-light: #f3f4f6;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  /* Header */
+  .site-header {
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--green-dark);
+    background: var(--green-light); padding: 5px 14px;
+    border-radius: 20px; margin-bottom: 1rem;
+  }
+  .brand-badge span { font-size: 14px; }
+  .site-header h1 {
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 700; color: var(--text);
+    letter-spacing: -0.02em; margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .site-header h1 em { color: var(--green); font-style: normal; }
+  .site-header p {
+    font-size: 15px; color: var(--text-muted);
+    max-width: 420px; margin: 0 auto;
+  }
+
+  /* Scale guide */
+  .scale-guide {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .scale-guide-title {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem;
+  }
+  .scale-row {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+  }
+  .scale-item {
+    text-align: center; padding: 8px 4px;
+    background: var(--bg); border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+  }
+  .scale-num { font-size: 18px; font-weight: 700; color: var(--text); }
+  .scale-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Progress */
+  .progress-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem; box-shadow: var(--shadow);
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .progress-top strong { color: var(--text); }
+  .progress-track {
+    height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--green-mid), var(--green));
+    border-radius: 3px; transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* Block card */
+  .block-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    margin-bottom: 1.25rem; box-shadow: var(--shadow);
+  }
+  .block-head {
+    display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1.25rem;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);
+  }
+  .block-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .block-info { flex: 1; }
+  .block-name { font-size: 16px; font-weight: 700; color: var(--text); }
+  .block-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .block-badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    background: #FFF3E0; color: #E65100; padding: 3px 8px;
+    border-radius: 20px; margin-left: 6px; vertical-align: middle;
+  }
+
+  /* Questions */
+  .question { margin-bottom: 1.25rem; }
+  .question:last-child { margin-bottom: 0; }
+  .q-text {
+    font-size: 14px; color: var(--text); margin-bottom: 8px;
+    line-height: 1.55;
+  }
+  .q-num { font-weight: 700; color: var(--green-dark); margin-right: 4px; }
+  .btn-row { display: flex; gap: 5px; }
+  .btn-score {
+    flex: 1; padding: 10px 4px; font-size: 14px; font-weight: 600;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg); color: var(--text-muted);
+    cursor: pointer; transition: all 0.15s; text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-score:hover { border-color: var(--green-mid); color: var(--green); background: var(--green-light); }
+  .btn-score.active {
+    background: var(--green); border-color: var(--green);
+    color: #fff; transform: scale(1.02);
+  }
+  .btn-scale-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 4px; padding: 0 2px;
+    font-size: 10px; color: var(--text-light);
+  }
+
+  /* Subtotal bar */
+  .subtotal-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1.25rem; padding: 10px 14px;
+    background: var(--bg); border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    font-size: 13px; color: var(--text-muted);
+  }
+  .subtotal-row strong { color: var(--text); }
+
+  /* Measures */
+  .measures-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;
+  }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .field-group input {
+    padding: 9px 12px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg);
+    font-size: 14px; color: var(--text); width: 100%;
+    font-family: inherit; transition: border-color .15s;
+    outline: none;
+  }
+  .field-group input:focus { border-color: var(--green); }
+
+  /* Priorities */
+  .prio-count { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .prio-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+  }
+  .btn-prio {
+    padding: 9px 6px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg);
+    font-size: 12px; font-weight: 500; color: var(--text-muted);
+    cursor: pointer; text-align: center; transition: all .15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-prio:hover { border-color: var(--green-mid); color: var(--green); }
+  .btn-prio.active {
+    background: var(--green-light); border-color: var(--green-mid);
+    color: var(--green-dark); font-weight: 600;
+  }
+
+  /* Nav */
+  .nav-row { display: flex; gap: 10px; margin-top: 1.5rem; }
+  .btn-back {
+    flex: 1; padding: 13px; border: 1.5px solid var(--border);
+    border-radius: var(--radius); background: transparent; color: var(--text-muted);
+    font-size: 14px; font-weight: 500; cursor: pointer; transition: all .15s;
+    font-family: inherit;
+  }
+  .btn-back:hover { background: var(--bg); border-color: var(--text-muted); color: var(--text); }
+  .btn-next {
+    flex: 2.5; padding: 13px; border: none;
+    border-radius: var(--radius); background: var(--green);
+    color: #fff; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all .15s; font-family: inherit;
+    letter-spacing: -0.01em;
+  }
+  .btn-next:hover { background: var(--green-dark); }
+  .btn-next:active { transform: scale(0.98); }
+
+  /* Result */
+  .result-score-hero {
+    text-align: center; padding: 2rem 1.5rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-md);
+  }
+  .result-score-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .result-score-number {
+    font-size: 64px; font-weight: 800; line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .result-score-max {
+    font-size: 14px; color: var(--text-muted); margin-top: 4px;
+  }
+  .result-level-badge {
+    display: inline-block; margin-top: 1rem;
+    padding: 7px 20px; border-radius: 20px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .result-desc {
+    font-size: 14px; color: var(--text-muted); margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+  .result-section-title {
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+  .prio-map-item {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .prio-map-label { font-size: 13px; color: var(--text); width: 115px; flex-shrink: 0; font-weight: 500; }
+  .prio-map-track {
+    flex: 1; height: 8px; background: var(--border);
+    border-radius: 4px; overflow: hidden;
+  }
+  .prio-map-fill { height: 100%; border-radius: 4px; transition: width .8s .2s; }
+  .prio-map-score { font-size: 12px; color: var(--text-muted); width: 36px; text-align: right; font-weight: 600; }
+
+  .tip-item {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .tip-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .tip-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .tip-text { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  .goal-tag {
+    display: inline-block; padding: 5px 13px;
+    background: var(--green-light); color: var(--green-dark);
+    border-radius: 20px; font-size: 12px; font-weight: 600;
+    margin: 3px;
+  }
+
+  .cta-card {
+    text-align: center; padding: 2rem 1.5rem;
+    background: var(--green); border-radius: var(--radius);
+    margin-top: 1.25rem; color: #fff;
+  }
+  .cta-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  .cta-card p { font-size: 13px; opacity: 0.85; margin-bottom: 1.25rem; line-height: 1.6; }
+  .btn-print {
+    display: inline-block; padding: 11px 28px;
+    background: rgba(255,255,255,0.2); color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.4); border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .btn-print:hover { background: rgba(255,255,255,0.3); }
+
+  .disclaimer {
+    font-size: 11px; color: var(--text-light); text-align: center;
+    margin-top: 2rem; line-height: 1.6; padding: 0 1rem;
+  }
+
+  /* Intro screen */
+  #screen-intro .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    margin-bottom: 1.25rem; box-shadow: var(--shadow);
+  }
+  .intro-steps { display: flex; flex-direction: column; gap: 12px; margin-top: .75rem; }
+  .intro-step { display: flex; align-items: flex-start; gap: 12px; }
+  .step-dot {
+    width: 24px; height: 24px; background: var(--green);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+  .step-text strong { color: var(--text); }
+
+  .hidden { display: none !important; }
+
+  @media print {
+    body { background: #fff; }
+    .nav-row, .btn-print, .btn-back, .btn-next { display: none !important; }
+    .block-card, .result-score-hero { box-shadow: none; }
+  }
+
+  @media (max-width: 480px) {
+    .prio-grid { grid-template-columns: repeat(2, 1fr); }
+    .measures-grid { grid-template-columns: 1fr; }
+    .result-score-number { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div id="screen-intro">
+    <div class="site-header">
+      <div class="brand-badge"><span>⬡</span> NeuroReset Metabólico 21D</div>
+      <h1>Avaliação de <em>Vitalidade</em></h1>
+      <p>Identifique suas áreas prioritárias e acompanhe sua evolução ao longo dos 21 dias.</p>
+    </div>
+
+    <div class="scale-guide">
+      <div class="scale-guide-title">Como responder cada questão</div>
+      <div class="scale-row">
+        <div class="scale-item"><div class="scale-num">0</div><div class="scale-label">Nunca</div></div>
+        <div class="scale-item"><div class="scale-num">1</div><div class="scale-label">Raramente</div></div>
+        <div class="scale-item"><div class="scale-num">2</div><div class="scale-label">Às vezes</div></div>
+        <div class="scale-item"><div class="scale-num">3</div><div class="scale-label">Frequente</div></div>
+        <div class="scale-item"><div class="scale-num">4</div><div class="scale-label">Quase sempre</div></div>
+      </div>
+    </div>
+
+    <div class="intro-card">
+      <div class="result-section-title">O que você vai descobrir</div>
+      <div class="intro-steps">
+        <div class="intro-step">
+          <div class="step-dot">1</div>
+          <div class="step-text"><strong>Pontuação em 8 áreas</strong> — energia, clareza mental, sono, humor, dor, intestino, metabolismo e hormônios.</div>
+        </div>
+        <div class="intro-step">
+          <div class="step-dot">2</div>
+          <div class="step-text"><strong>Mapa de prioridades</strong> — visualize exatamente onde seu organismo pede mais atenção.</div>
+        </div>
+        <div class="intro-step">
+          <div class="step-dot">3</div>
+          <div class="step-text"><strong>Evolução documentada</strong> — repita nos dias 7, 14 e 21 para acompanhar sua transformação.</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-next" style="width:100%; font-size:16px; padding:15px;" onclick="goTo('screen-1')">
+      Iniciar avaliação →
+    </button>
+  </div>
+
+  <!-- SCREENS 1-8 will be injected by JS -->
+  <div id="screen-1" class="hidden"></div>
+  <div id="screen-2" class="hidden"></div>
+  <div id="screen-3" class="hidden"></div>
+  <div id="screen-4" class="hidden"></div>
+  <div id="screen-5" class="hidden"></div>
+  <div id="screen-6" class="hidden"></div>
+  <div id="screen-7" class="hidden"></div>
+  <div id="screen-8" class="hidden"></div>
+  <div id="screen-result" class="hidden"></div>
+
+</div>
+
+<script>
+const BLOCKS = [
+  {
+    id:1, key:'energia', label:'Energia', max:16,
+    icon:'⚡', iconBg:'#E1F5EE',
+    color:'#1D9E75',
+    qs:[
+      'Você acorda cansada mesmo após uma noite de sono?',
+      'Precisa de café, energéticos ou estimulantes para conseguir funcionar adequadamente?',
+      'Sente queda importante de energia durante a tarde?',
+      'Sua falta de energia atrapalha atividades que gostaria de realizar?'
+    ],
+    tip:'Foco na regularização do sono, hidratação programada e proteína adequada em todas as refeições.'
+  },
+  {
+    id:2, key:'clareza', label:'Clareza Mental', max:16,
+    icon:'🧠', iconBg:'#E6F1FB',
+    color:'#185FA5',
+    qs:[
+      'Tem dificuldade para manter a concentração?',
+      'Esquece compromissos, objetos ou tarefas com frequência?',
+      'Tem dificuldade para encontrar palavras durante conversas?',
+      'Sente sua mente lenta, confusa ou "nebulosa"?'
+    ],
+    tip:'Priorize a qualidade do sono, reduza o consumo de açúcar e ultraprocessados. Exposição solar matinal é essencial.'
+  },
+  {
+    id:3, key:'sono', label:'Sono', max:16,
+    icon:'🌙', iconBg:'#EEEDFE',
+    color:'#534AB7',
+    qs:[
+      'Demora mais do que gostaria para adormecer?',
+      'Acorda várias vezes durante a noite?',
+      'Acorda sem sensação de descanso?',
+      'Sente sono excessivo durante o dia?'
+    ],
+    tip:'Higiene do sono, exposição solar matinal e técnicas respiratórias noturnas fazem grande diferença.'
+  },
+  {
+    id:4, key:'humor', label:'Humor e Bem-estar', max:16,
+    icon:'💫', iconBg:'#FBEAF0',
+    color:'#993556',
+    qs:[
+      'Anda mais irritada do que gostaria?',
+      'Sente-se desanimada ou sem motivação?',
+      'Tem sensação de ansiedade frequente?',
+      'Sente-se emocionalmente sobrecarregada com frequência?'
+    ],
+    tip:'Suporte à microbiota intestinal, movimento regular e gestão do cortisol são os pilares do equilíbrio emocional.'
+  },
+  {
+    id:5, key:'dor', label:'Dor e Rigidez', max:20,
+    icon:'🔥', iconBg:'#FAECE7',
+    color:'#993C1D',
+    qs:[
+      'Apresenta dores musculares frequentes?',
+      'Acorda com sensação de corpo pesado ou dolorido?',
+      'Tem rigidez corporal ao acordar?',
+      'A dor limita suas atividades diárias?',
+      'Sente dores ou desconfortos em diferentes regiões do corpo sem causa claramente identificada?'
+    ],
+    tip:'Protocolo anti-inflamatório, magnésio e movimento suave progressivo são fundamentais.'
+  },
+  {
+    id:6, key:'intestino', label:'Saúde Intestinal', max:20,
+    icon:'🌿', iconBg:'#EAF3DE',
+    color:'#3B6D11',
+    qs:[
+      'Sente estufamento abdominal?',
+      'Tem excesso de gases?',
+      'Fica insatisfeita com o funcionamento do seu intestino?',
+      'Tem sensação de evacuação incompleta?',
+      'Seu intestino interfere negativamente no seu bem-estar?'
+    ],
+    tip:'Fibras fermentáveis, psyllium, probióticos e rotina intestinal consistente são as bases da recuperação.'
+  },
+  {
+    id:7, key:'metabolismo', label:'Metabolismo', max:16,
+    icon:'⚖️', iconBg:'#FAEEDA',
+    color:'#854F0B',
+    qs:[
+      'Tem desejo frequente por doces ou carboidratos?',
+      'Sente fome poucas horas após as refeições?',
+      'Teve ganho de peso nos últimos 12 meses sem grandes mudanças na alimentação?',
+      'Tem dificuldade para perder peso mesmo quando tenta?'
+    ],
+    tip:'Controle glicêmico, caminhadas pós-refeição e proteína em cada refeição são a base do reequilíbrio metabólico.'
+  },
+  {
+    id:8, key:'climaterio', label:'Climatério e Hormônios', max:12,
+    icon:'🌸', iconBg:'#FBEAF0',
+    optional: true,
+    color:'#993556',
+    qs:[
+      'Ondas de calor (fogachos) atrapalham seu dia?',
+      'Você acorda durante a noite por calor ou suor excessivo?',
+      'Percebe redução importante do interesse sexual?'
+    ],
+    tip:'Abordagem hormonal integrativa com suporte nutricional individualizado é o caminho mais eficaz.'
+  }
+];
+
+const answers = {};
+BLOCKS.forEach(b => b.qs.forEach((_,i) => answers[`b${b.id}q${i}`] = null));
+let selectedPrios = [];
+
+function buildScreens() {
+  BLOCKS.forEach(b => {
+    const el = document.getElementById(`screen-${b.id}`);
+    const prevId = b.id === 1 ? 'screen-intro' : `screen-${b.id-1}`;
+    const nextFn = b.id === 8 ? 'showResult()' : `goTo('screen-${b.id+1}')`;
+    const nextLabel = b.id === 8 ? 'Ver meu resultado →' : 'Próximo →';
+    const pct = Math.round((b.id / 8) * 100);
+
+    let qHtml = '';
+    b.qs.forEach((q, i) => {
+      const key = `b${b.id}q${i}`;
+      qHtml += `<div class="question">
+        <div class="q-text"><span class="q-num">${i+1}.</span>${q}</div>
+        <div class="btn-row" id="row-${key}">
+          ${[0,1,2,3,4].map(v=>`<button class="btn-score" onclick="setAnswer('${key}',${v},${b.id},this.parentNode)">${v}</button>`).join('')}
+        </div>
+        <div class="btn-scale-labels"><span>Nunca</span><span>Quase sempre</span></div>
+      </div>`;
+    });
+
+    let extraHtml = '';
+    if (b.id === 8) {
+      extraHtml = `
+      <div class="block-card" style="margin-top:1.25rem">
+        <div class="block-head">
+          <div class="block-icon" style="background:#f3f4f6;font-size:20px">📏</div>
+          <div class="block-info">
+            <div class="block-name">Medidas Iniciais <span class="block-badge">Opcional</span></div>
+            <div class="block-meta">Para acompanhamento da evolução</div>
+          </div>
+        </div>
+        <div class="measures-grid">
+          <div class="field-group"><label>Peso (kg)</label><input type="number" id="m-peso" placeholder="ex: 68"></div>
+          <div class="field-group"><label>Circunferência abdominal (cm)</label><input type="number" id="m-cintura" placeholder="ex: 85"></div>
+          <div class="field-group"><label>Pressão arterial</label><input type="text" id="m-pa" placeholder="ex: 120/80"></div>
+          <div class="field-group"><label>Horas de sono por noite</label><input type="number" id="m-sono" placeholder="ex: 6"></div>
+        </div>
+      </div>
+
+      <div class="block-card" style="margin-top:1.25rem">
+        <div class="block-head">
+          <div class="block-icon" style="background:#f3f4f6;font-size:20px">🎯</div>
+          <div class="block-info">
+            <div class="block-name">O que você mais deseja melhorar?</div>
+            <div class="block-meta">Selecione até 3 prioridades</div>
+          </div>
+        </div>
+        <div class="prio-count" id="prio-count">0 de 3 selecionadas</div>
+        <div class="prio-grid">
+          ${['Energia','Sono','Dor','Rigidez','Memória','Clareza mental','Humor','Intestino','Peso','Ansiedade','Disposição física','Qualidade de vida']
+            .map(p=>`<button class="btn-prio" data-prio="${p}" onclick="togglePrio(this)">${p}</button>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    el.innerHTML = `
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>Bloco <strong>${b.id}</strong> de 8 — ${b.label}${b.optional?' (opcional)':''}</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+
+      <div class="block-card">
+        <div class="block-head">
+          <div class="block-icon" style="background:${b.iconBg}">${b.icon}</div>
+          <div class="block-info">
+            <div class="block-name">${b.label}${b.optional?`<span class="block-badge">Opcional</span>`:''}</div>
+            <div class="block-meta">Pontuação máxima: ${b.max} pontos</div>
+          </div>
+        </div>
+        ${qHtml}
+        <div class="subtotal-row">
+          Subtotal ${b.label}: <strong id="sub${b.id}">0 / ${b.max}</strong>
+        </div>
+      </div>
+
+      ${extraHtml}
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('${prevId}')">← Voltar</button>
+        <button class="btn-next" onclick="${nextFn}">${nextLabel}</button>
+      </div>`;
+  });
+}
+
+function setAnswer(key, val, blockId, row) {
+  answers[key] = val;
+  row.querySelectorAll('.btn-score').forEach((btn, i) => btn.classList.toggle('active', i === val));
+  updateSubtotal(blockId);
+}
+
+function updateSubtotal(blockId) {
+  const b = BLOCKS[blockId-1];
+  let sum = 0;
+  b.qs.forEach((_,i) => { const v = answers[`b${b.id}q${i}`]; if (v !== null) sum += v; });
+  const el = document.getElementById(`sub${blockId}`);
+  if (el) el.textContent = `${sum} / ${b.max}`;
+}
+
+function getSubtotal(blockId) {
+  const b = BLOCKS[blockId-1];
+  let sum = 0;
+  b.qs.forEach((_,i) => { const v = answers[`b${b.id}q${i}`]; if (v !== null) sum += v; });
+  return sum;
+}
+
+function togglePrio(btn) {
+  const sel = document.querySelectorAll('.btn-prio.active');
+  if (!btn.classList.contains('active') && sel.length >= 3) return;
+  btn.classList.toggle('active');
+  selectedPrios = Array.from(document.querySelectorAll('.btn-prio.active')).map(b => b.dataset.prio);
+  document.getElementById('prio-count').textContent = `${selectedPrios.length} de 3 selecionadas`;
+}
+
+function goTo(id) {
+  document.querySelectorAll('[id^="screen-"]').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getLevel(total) {
+  if (total <= 25)  return { label:'Excelente Vitalidade', color:'#0F6E56', bg:'#E1F5EE', desc:'Você apresenta poucos sinais de sobrecarga metabólica ou inflamatória. O objetivo agora é otimizar ainda mais sua saúde e desempenho.' };
+  if (total <= 50)  return { label:'Atenção', color:'#185FA5', bg:'#E6F1FB', desc:'Existem sinais iniciais de desequilíbrio que podem estar impactando sua energia, sono ou qualidade de vida. Uma intervenção precoce faz toda a diferença.' };
+  if (total <= 75)  return { label:'Alerta Moderado', color:'#854F0B', bg:'#FAEEDA', desc:'Seu organismo demonstra sinais importantes de sobrecarga metabólica, alterações intestinais ou inflamação silenciosa. É o momento ideal para agir.' };
+  if (total <= 100) return { label:'Alerta Elevado', color:'#A32D2D', bg:'#FCEBEB', desc:'Vários aspectos da sua saúde podem estar comprometendo sua disposição, clareza mental e bem-estar diário. Uma abordagem estruturada é essencial.' };
+  return { label:'Intervenção Prioritária', color:'#7B1A0C', bg:'#FAECE7', desc:'Seu resultado sugere impacto significativo em múltiplas áreas. O NeuroReset Metabólico 21D foi criado justamente para iniciar a recuperação desses pilares.' };
+}
+
+function getBarColor(pct) {
+  if (pct > 75) return '#E24B4A';
+  if (pct > 50) return '#EF9F27';
+  if (pct > 25) return '#185FA5';
+  return '#1D9E75';
+}
+
+function showResult() {
+  const subs = BLOCKS.map(b => ({ ...b, score: getSubtotal(b.id) }));
+  const total = subs.reduce((a, b) => a + b.score, 0);
+  const maxTotal = subs.reduce((a, b) => a + b.max, 0);
+  const level = getLevel(total);
+  const sorted = [...subs].sort((a, b) => (b.score/b.max) - (a.score/a.max));
+  const top3 = sorted.slice(0, 3).filter(b => b.score > 0);
+
+  const peso = document.getElementById('m-peso')?.value;
+  const cintura = document.getElementById('m-cintura')?.value;
+  const pa = document.getElementById('m-pa')?.value;
+  const sono = document.getElementById('m-sono')?.value;
+
+  const today = new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+
+  let measuresHtml = '';
+  if (peso || cintura || pa || sono) {
+    measuresHtml = `<div class="block-card" style="margin-bottom:1.25rem">
+      <div class="result-section-title">Medidas iniciais — ${today}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${peso?`<div style="padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--border-light)"><div style="font-size:11px;color:var(--text-muted);font-weight:600">PESO</div><div style="font-size:18px;font-weight:800;color:var(--text)">${peso} kg</div></div>`:''}
+        ${cintura?`<div style="padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--border-light)"><div style="font-size:11px;color:var(--text-muted);font-weight:600">CINTURA</div><div style="font-size:18px;font-weight:800;color:var(--text)">${cintura} cm</div></div>`:''}
+        ${pa?`<div style="padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--border-light)"><div style="font-size:11px;color:var(--text-muted);font-weight:600">PRESSÃO</div><div style="font-size:18px;font-weight:800;color:var(--text)">${pa}</div></div>`:''}
+        ${sono?`<div style="padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--border-light)"><div style="font-size:11px;color:var(--text-muted);font-weight:600">SONO</div><div style="font-size:18px;font-weight:800;color:var(--text)">${sono}h/noite</div></div>`:''}
+      </div>
+    </div>`;
+  }
+
+  let priosHtml = '';
+  if (selectedPrios.length > 0) {
+    priosHtml = `<div class="block-card" style="margin-bottom:1.25rem">
+      <div class="result-section-title">Seus objetivos prioritários</div>
+      <div>${selectedPrios.map(p=>`<span class="goal-tag">${p}</span>`).join('')}</div>
+    </div>`;
+  }
+
+  let tipsHtml = '';
+  if (top3.length > 0) {
+    tipsHtml = `<div class="block-card" style="margin-bottom:1.25rem">
+      <div class="result-section-title">Áreas que merecem mais atenção</div>
+      ${top3.map(b=>`<div class="tip-item">
+        <div class="tip-name">${b.icon} ${b.label}</div>
+        <div class="tip-text">${b.tip}</div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  const resultEl = document.getElementById('screen-result');
+  resultEl.innerHTML = `
+    <div class="site-header" style="padding-top:1rem">
+      <div class="brand-badge"><span>⬡</span> NeuroReset Metabólico 21D</div>
+      <h1>Seu <em>Resultado</em></h1>
+      <p style="font-size:13px;color:var(--text-muted)">${today}</p>
+    </div>
+
+    <div class="result-score-hero">
+      <div class="result-score-label">Pontuação total</div>
+      <div class="result-score-number" style="color:${level.color}">${total}</div>
+      <div class="result-score-max">de ${maxTotal} pontos possíveis</div>
+      <div class="result-level-badge" style="background:${level.bg};color:${level.color}">${level.label}</div>
+      <div class="result-desc">${level.desc}</div>
+    </div>
+
+    <div class="block-card" style="margin-bottom:1.25rem">
+      <div class="result-section-title">Mapa de prioridades</div>
+      ${sorted.map(b => {
+        const pct = Math.round((b.score/b.max)*100);
+        return `<div class="prio-map-item">
+          <div class="prio-map-label">${b.label}</div>
+          <div class="prio-map-track"><div class="prio-map-fill" style="width:${pct}%;background:${getBarColor(pct)}"></div></div>
+          <div class="prio-map-score">${b.score}/${b.max}</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    ${measuresHtml}
+    ${priosHtml}
+    ${tipsHtml}
+
+    <div class="cta-card">
+      <h3>Salve e repita a avaliação</h3>
+      <p>Repita este questionário nos dias 7, 14 e 21 do programa para documentar sua transformação com dados objetivos.</p>
+      <button class="btn-print" onclick="window.print()">Imprimir resultado</button>
+    </div>
+
+    <p class="disclaimer">Este instrumento tem finalidade educacional e de autoconhecimento. Não substitui avaliação médica ou nutricional individualizada. © NeuroReset Metabólico 21D</p>
+  `;
+
+  goTo('screen-result');
+}
+
+buildScreens();
+</script>
+</body>
+</html>
