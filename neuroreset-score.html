@@ -291,6 +291,47 @@
     margin-top: 2rem; line-height: 1.6; padding: 0 1rem;
   }
 
+  /* Registration card */
+  .reg-card {
+    background: var(--card); border: 2px solid var(--green-mid);
+    border-radius: var(--radius); padding: 1.5rem;
+    margin-bottom: 1.25rem; box-shadow: var(--shadow-md);
+  }
+  .reg-card h3 {
+    font-size: 17px; font-weight: 800; color: var(--text);
+    margin-bottom: .25rem; letter-spacing: -0.02em;
+  }
+  .reg-card p {
+    font-size: 13px; color: var(--text-muted); margin-bottom: 1.1rem; line-height: 1.55;
+  }
+  .reg-fields { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1rem; }
+  .reg-field { display: flex; flex-direction: column; gap: 4px; }
+  .reg-field label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+  .reg-field input {
+    padding: 11px 14px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg);
+    font-size: 15px; color: var(--text); font-family: inherit;
+    outline: none; transition: border-color .15s;
+  }
+  .reg-field input:focus { border-color: var(--green); }
+  .btn-register {
+    width: 100%; padding: 14px; border: none;
+    border-radius: var(--radius); background: var(--green);
+    color: #fff; font-size: 15px; font-weight: 800;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+    letter-spacing: -0.01em;
+  }
+  .btn-register:hover { background: var(--green-dark); }
+  .btn-register:active { transform: scale(0.98); }
+  .btn-register:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+  .reg-success {
+    text-align: center; padding: 1.25rem;
+    background: var(--green-light); border-radius: var(--radius-sm);
+    border: 1px solid var(--green-mid);
+  }
+  .reg-success p { font-size: 14px; color: var(--green-dark); font-weight: 600; margin: 0; }
+  .reg-success small { font-size: 12px; color: var(--green-dark); opacity: .8; }
+
   /* Intro screen */
   #screen-intro .intro-card {
     background: var(--card); border: 1px solid var(--border);
@@ -703,8 +744,28 @@ function showResult() {
     ${priosHtml}
     ${tipsHtml}
 
+    <div class="reg-card" id="reg-card">
+      <h3>Registre seu resultado</h3>
+      <p>Deixe seu nome e e-mail para receber o acompanhamento nos dias 7, 14 e 21 — e documentar sua transformação.</p>
+      <div class="reg-fields">
+        <div class="reg-field">
+          <label>Nome completo</label>
+          <input type="text" id="reg-nome" placeholder="Seu nome" autocomplete="name">
+        </div>
+        <div class="reg-field">
+          <label>E-mail</label>
+          <input type="email" id="reg-email" placeholder="seu@email.com" autocomplete="email">
+        </div>
+        <div class="reg-field">
+          <label>Pontuação total</label>
+          <input type="number" id="reg-score" value="${total}" readonly style="background:#f3f4f6;color:var(--green-dark);font-weight:800;">
+        </div>
+      </div>
+      <button class="btn-register" onclick="registrar(${total}, '${level.label}')">Registrar meu resultado →</button>
+    </div>
+
     <div class="cta-card">
-      <h3>Salve e repita a avaliação</h3>
+      <h3>Imprima para guardar</h3>
       <p>Repita este questionário nos dias 7, 14 e 21 do programa para documentar sua transformação com dados objetivos.</p>
       <button class="btn-print" onclick="window.print()">Imprimir resultado</button>
     </div>
@@ -713,6 +774,45 @@ function showResult() {
   `;
 
   goTo('screen-result');
+}
+
+const FORM_URL = 'https://forms.gle/NFovzguCEpRHFBvw5';
+
+function registrar(total, nivel) {
+  const nome = document.getElementById('reg-nome')?.value.trim();
+  const email = document.getElementById('reg-email')?.value.trim();
+  if (!nome || !email) {
+    alert('Por favor, preencha seu nome e e-mail para registrar.');
+    return;
+  }
+  const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!emailValido) {
+    alert('Por favor, insira um e-mail válido.');
+    return;
+  }
+  const btn = document.querySelector('.btn-register');
+  if (btn) { btn.disabled = true; btn.textContent = 'Registrando...'; }
+
+  const hoje = new Date().toLocaleDateString('pt-BR');
+  const params = new URLSearchParams({
+    nome, email,
+    pontuacao: total,
+    nivel,
+    data: hoje,
+    dia: 'Dia 0 (início)'
+  });
+
+  if (FORM_URL && FORM_URL !== 'https://forms.gle/GoNP7fYcwBQ9JY8L9') {
+    window.open(`${FORM_URL}?${params.toString()}`, '_blank');
+  }
+
+  const card = document.getElementById('reg-card');
+  if (card) {
+    card.innerHTML = `<div class="reg-success">
+      <p>✓ Resultado registrado com sucesso!</p>
+      <small>${nome} · ${email} · Pontuação: ${total} · ${hoje}</small>
+    </div>`;
+  }
 }
 
 buildScreens();
