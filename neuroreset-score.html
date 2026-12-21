@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Avaliação de Vitalidade — NeuroReset Metabólico 21D</title>
+<title>Avaliação de Vitalidade, NeuroReset Metabólico 21D</title>
 <style>
   :root {
     --green: #1D9E75;
@@ -372,7 +372,7 @@
     <div class="site-header">
       <div class="brand-badge"><span>⬡</span> NeuroReset Metabólico 21D</div>
       <h1>Avaliação de <em>Vitalidade</em></h1>
-      <p>Identifique suas áreas prioritárias e acompanhe sua evolução ao longo dos 21 dias.</p>
+      <p>Tem dia em que o corpo até levanta, mas a energia não vem junto. Responda pensando na sua última semana de verdade e veja, nas suas próprias palavras, o que está pesando mais.</p>
     </div>
 
     <div class="scale-guide">
@@ -391,15 +391,15 @@
       <div class="intro-steps">
         <div class="intro-step">
           <div class="step-dot">1</div>
-          <div class="step-text"><strong>Pontuação em 8 áreas</strong> — energia, clareza mental, sono, humor, dor, intestino, metabolismo e hormônios.</div>
+          <div class="step-text"><strong>Pontuação em 8 áreas</strong>, energia, clareza mental, sono, humor, dor, intestino, metabolismo e hormônios.</div>
         </div>
         <div class="intro-step">
           <div class="step-dot">2</div>
-          <div class="step-text"><strong>Mapa de prioridades</strong> — visualize exatamente onde seu organismo pede mais atenção.</div>
+          <div class="step-text"><strong>Mapa de prioridades</strong>, visualize exatamente onde seu organismo pede mais atenção.</div>
         </div>
         <div class="intro-step">
           <div class="step-dot">3</div>
-          <div class="step-text"><strong>Evolução documentada</strong> — repita nos dias 7, 14 e 21 para acompanhar sua transformação.</div>
+          <div class="step-text"><strong>Evolução documentada</strong>, repita nos dias 7, 14 e 21 para acompanhar sua transformação.</div>
         </div>
       </div>
     </div>
@@ -414,6 +414,12 @@
   <div id="screen-2" class="hidden"></div>
   <div id="screen-3" class="hidden"></div>
   <div id="screen-4" class="hidden"></div>
+  <div id="screen-pausa" class="hidden">
+    <div class="intro-card" style="text-align:center;padding:3rem 1.5rem">
+      <p style="font-size:22px;line-height:1.5">Pare cinco segundos. Lembre da última vez em que você terminou o dia com energia de sobra. Isso está perto ou está longe?</p>
+      <button class="btn-next" style="margin-top:1.5rem" onclick="goTo('screen-5')">Continuar</button>
+    </div>
+  </div>
   <div id="screen-5" class="hidden"></div>
   <div id="screen-6" class="hidden"></div>
   <div id="screen-7" class="hidden"></div>
@@ -434,7 +440,7 @@ const BLOCKS = [
       'Sente queda importante de energia durante a tarde?',
       'Sua falta de energia atrapalha atividades que gostaria de realizar?'
     ],
-    tip:'Foco na regularização do sono, hidratação programada e proteína adequada em todas as refeições.'
+    tip:'Sono em horário regular, água ao longo do dia e refeições com proteína costumam ser um bom começo. O ajuste fino é individual.'
   },
   {
     id:2, key:'clareza', label:'Clareza Mental', max:16,
@@ -446,7 +452,7 @@ const BLOCKS = [
       'Tem dificuldade para encontrar palavras durante conversas?',
       'Sente sua mente lenta, confusa ou "nebulosa"?'
     ],
-    tip:'Priorize a qualidade do sono, reduza o consumo de açúcar e ultraprocessados. Exposição solar matinal é essencial.'
+    tip:'Luz da manhã, menos açúcar e ultraprocessado e um horário de dormir que se repete ajudam a cabeça a clarear.'
   },
   {
     id:3, key:'sono', label:'Sono', max:16,
@@ -458,7 +464,7 @@ const BLOCKS = [
       'Acorda sem sensação de descanso?',
       'Sente sono excessivo durante o dia?'
     ],
-    tip:'Higiene do sono, exposição solar matinal e técnicas respiratórias noturnas fazem grande diferença.'
+    tip:'Horário regular, luz da manhã e uma desaceleração de verdade antes de deitar costumam ajudar mais do que parece.'
   },
   {
     id:4, key:'humor', label:'Humor e Bem-estar', max:16,
@@ -470,7 +476,7 @@ const BLOCKS = [
       'Tem sensação de ansiedade frequente?',
       'Sente-se emocionalmente sobrecarregada com frequência?'
     ],
-    tip:'Suporte à microbiota intestinal, movimento regular e gestão do cortisol são os pilares do equilíbrio emocional.'
+    tip:'Movimento regular, sono protegido e pausas reais durante o dia sustentam o humor mais do que qualquer atalho.'
   },
   {
     id:5, key:'dor', label:'Dor e Rigidez', max:20,
@@ -483,7 +489,7 @@ const BLOCKS = [
       'A dor limita suas atividades diárias?',
       'Sente dores ou desconfortos em diferentes regiões do corpo sem causa claramente identificada?'
     ],
-    tip:'Protocolo anti-inflamatório, magnésio e movimento suave progressivo são fundamentais.'
+    tip:'Movimento suave e progressivo, sono e força muscular são a base. Suplemento, se fizer sentido, só depois de avaliação individual.'
   },
   {
     id:6, key:'intestino', label:'Saúde Intestinal', max:20,
@@ -496,7 +502,7 @@ const BLOCKS = [
       'Tem sensação de evacuação incompleta?',
       'Seu intestino interfere negativamente no seu bem-estar?'
     ],
-    tip:'Fibras fermentáveis, psyllium, probióticos e rotina intestinal consistente são as bases da recuperação.'
+    tip:'Fibra, água, horário regular para o banheiro e comida de verdade são a base. Produto nenhum substitui essa rotina.'
   },
   {
     id:7, key:'metabolismo', label:'Metabolismo', max:16,
@@ -508,7 +514,7 @@ const BLOCKS = [
       'Teve ganho de peso nos últimos 12 meses sem grandes mudanças na alimentação?',
       'Tem dificuldade para perder peso mesmo quando tenta?'
     ],
-    tip:'Controle glicêmico, caminhadas pós-refeição e proteína em cada refeição são a base do reequilíbrio metabólico.'
+    tip:'Caminhada curta depois de comer, proteína nas refeições e sono em dia ajudam o metabolismo a sair do modo de emergência.'
   },
   {
     id:8, key:'climaterio', label:'Climatério e Hormônios', max:12,
@@ -520,7 +526,7 @@ const BLOCKS = [
       'Você acorda durante a noite por calor ou suor excessivo?',
       'Percebe redução importante do interesse sexual?'
     ],
-    tip:'Abordagem hormonal integrativa com suporte nutricional individualizado é o caminho mais eficaz.'
+    tip:'Nessa fase, sono, força muscular e avaliação médica individual andam juntos. Hormônio não é resposta automática para tudo.'
   }
 ];
 
@@ -531,8 +537,8 @@ let selectedPrios = [];
 function buildScreens() {
   BLOCKS.forEach(b => {
     const el = document.getElementById(`screen-${b.id}`);
-    const prevId = b.id === 1 ? 'screen-intro' : `screen-${b.id-1}`;
-    const nextFn = b.id === 8 ? 'showResult()' : `goTo('screen-${b.id+1}')`;
+    const prevId = b.id === 1 ? 'screen-intro' : (b.id === 5 ? 'screen-pausa' : `screen-${b.id-1}`);
+    const nextFn = b.id === 8 ? 'showResult()' : (b.id === 4 ? "goTo('screen-pausa')" : `goTo('screen-${b.id+1}')`);
     const nextLabel = b.id === 8 ? 'Ver meu resultado →' : 'Próximo →';
     const pct = Math.round((b.id / 8) * 100);
 
@@ -586,7 +592,7 @@ function buildScreens() {
     el.innerHTML = `
       <div class="progress-wrap">
         <div class="progress-top">
-          <span>Bloco <strong>${b.id}</strong> de 8 — ${b.label}${b.optional?' (opcional)':''}</span>
+          <span>Bloco <strong>${b.id}</strong> de 8, ${b.label}${b.optional?' (opcional)':''}</span>
           <span>${pct}%</span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -651,11 +657,11 @@ function goTo(id) {
 }
 
 function getLevel(total) {
-  if (total <= 25)  return { label:'Excelente Vitalidade', color:'#0F6E56', bg:'#E1F5EE', desc:'Você apresenta poucos sinais de sobrecarga metabólica ou inflamatória. O objetivo agora é otimizar ainda mais sua saúde e desempenho.' };
-  if (total <= 50)  return { label:'Atenção', color:'#185FA5', bg:'#E6F1FB', desc:'Existem sinais iniciais de desequilíbrio que podem estar impactando sua energia, sono ou qualidade de vida. Uma intervenção precoce faz toda a diferença.' };
-  if (total <= 75)  return { label:'Alerta Moderado', color:'#854F0B', bg:'#FAEEDA', desc:'Seu organismo demonstra sinais importantes de sobrecarga metabólica, alterações intestinais ou inflamação silenciosa. É o momento ideal para agir.' };
-  if (total <= 100) return { label:'Alerta Elevado', color:'#A32D2D', bg:'#FCEBEB', desc:'Vários aspectos da sua saúde podem estar comprometendo sua disposição, clareza mental e bem-estar diário. Uma abordagem estruturada é essencial.' };
-  return { label:'Intervenção Prioritária', color:'#7B1A0C', bg:'#FAECE7', desc:'Seu resultado sugere impacto significativo em múltiplas áreas. O NeuroReset Metabólico 21D foi criado justamente para iniciar a recuperação desses pilares.' };
+  if (total <= 25)  return { label:'Sua vitalidade está te sustentando', color:'#0F6E56', bg:'#E1F5EE', desc:'Poucos sinais de sobrecarga nas suas respostas. Continue protegendo o que já funciona, porque vitalidade boa é mais fácil de manter do que de recuperar.' };
+  if (total <= 50)  return { label:'Sua vitalidade está cobrando a conta', color:'#185FA5', bg:'#E6F1FB', desc:'Alguns sinais já aparecem no seu dia, na energia, no sono ou na paciência. É a fase em que olhar com calma costuma evitar que a conta cresça.' };
+  if (total <= 75)  return { label:'Várias áreas pedindo atenção', color:'#854F0B', bg:'#FAEEDA', desc:'Suas respostas mostram peso em várias áreas ao mesmo tempo. Não é falta de força de vontade. É sinal de que vale olhar o conjunto, com calma e método.' };
+  if (total <= 100) return { label:'Sua energia está indo embora aos poucos', color:'#A32D2D', bg:'#FCEBEB', desc:'Disposição, clareza e presença estão pagando a conta juntas. Isso merece avaliação médica, não só mais café e mais esforço.' };
+  return { label:'Merece atenção agora', color:'#7B1A0C', bg:'#FAECE7', desc:'O peso aparece em muitas áreas da sua vida ao mesmo tempo. Antes de qualquer programa, vale uma avaliação médica para entender o conjunto e definir o primeiro passo seguro.' };
 }
 
 function getBarColor(pct) {
@@ -683,7 +689,7 @@ function showResult() {
   let measuresHtml = '';
   if (peso || cintura || pa || sono) {
     measuresHtml = `<div class="block-card" style="margin-bottom:1.25rem">
-      <div class="result-section-title">Medidas iniciais — ${today}</div>
+      <div class="result-section-title">Medidas iniciais, ${today}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         ${peso?`<div style="padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--border-light)"><div style="font-size:11px;color:var(--text-muted);font-weight:600">PESO</div><div style="font-size:18px;font-weight:800;color:var(--text)">${peso} kg</div></div>`:''}
         ${cintura?`<div style="padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--border-light)"><div style="font-size:11px;color:var(--text-muted);font-weight:600">CINTURA</div><div style="font-size:18px;font-weight:800;color:var(--text)">${cintura} cm</div></div>`:''}
@@ -712,6 +718,13 @@ function showResult() {
     </div>`;
   }
 
+  const frases = [];
+  BLOCKS.forEach(b => b.qs.forEach((q,i) => { const v = answers[`b${b.id}q${i}`]; if (v >= 3) frases.push({q, v}); }));
+  frases.sort((a,b) => b.v - a.v);
+  const espelho = frases.slice(0,3);
+  const espelhoHtml = espelho.length ? `<div class="block-card" style="margin-bottom:1.25rem"><div class="result-section-title">Nas suas próprias respostas</div><p style="line-height:1.6">Você nos contou que ${espelho.map(f => f.q.replace(/\?$/,'').charAt(0).toLowerCase() + f.q.replace(/\?$/,'').slice(1)).join(', e que ')}. Leia de novo, devagar. Essas frases são suas.</p></div>` : '';
+  const sonoAlto = getSubtotal(3) >= 12;
+  const segurancaHtml = sonoAlto ? `<div class="block-card" style="margin-bottom:1.25rem;border:2px solid #A32D2D"><div class="result-section-title">Um ponto de atenção</div><p style="line-height:1.6">Suas respostas de sono pesaram bastante. Sono que não restaura, com sonolência durante o dia, merece avaliação médica logo. Enquanto isso, não dirija com sono.</p></div>` : '';
   const resultEl = document.getElementById('screen-result');
   resultEl.innerHTML = `
     <div class="site-header" style="padding-top:1rem">
@@ -740,20 +753,26 @@ function showResult() {
       }).join('')}
     </div>
 
+    ${espelhoHtml}
+    ${segurancaHtml}
     ${measuresHtml}
     ${priosHtml}
     ${tipsHtml}
 
     <div class="reg-card" id="reg-card">
-      <h3>Registre seu resultado</h3>
-      <p>Deixe seu nome e e-mail para receber o acompanhamento nos dias 7, 14 e 21 — e documentar sua transformação.</p>
+      <h3>Quer o resultado mais completo?</h3>
+      <p>Este é o resultado compacto. Deixando nome e WhatsApp, a equipe fala com você sobre os próximos passos. Deixando também o e-mail, que é opcional, o resultado mais completo chega por lá e fica guardado para você comparar nos dias 7, 14 e 21.</p>
       <div class="reg-fields">
         <div class="reg-field">
           <label>Nome completo</label>
           <input type="text" id="reg-nome" placeholder="Seu nome" autocomplete="name">
         </div>
         <div class="reg-field">
-          <label>E-mail</label>
+          <label>WhatsApp com DDD</label>
+          <input type="tel" id="reg-whatsapp" placeholder="(47) 99999-9999" autocomplete="tel">
+        </div>
+        <div class="reg-field">
+          <label>E-mail, opcional</label>
           <input type="email" id="reg-email" placeholder="seu@email.com" autocomplete="email">
         </div>
         <div class="reg-field">
@@ -761,16 +780,18 @@ function showResult() {
           <input type="number" id="reg-score" value="${total}" readonly style="background:#f3f4f6;color:var(--green-dark);font-weight:800;">
         </div>
       </div>
-      <button class="btn-register" onclick="registrar(${total}, '${level.label}')">Registrar meu resultado →</button>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;margin:12px 0"><input type="checkbox" id="reg-consentimento" style="margin-top:3px"> Autorizo o Instituto Neuro Essentia a guardar minhas respostas e entrar em contato comigo sobre meu resultado, conforme a política de privacidade do site.</label>
+      <button class="btn-register" onclick="registrar(${total}, '${level.label}')">Quero entender meu resultado</button>
+      <p style="font-size:13px;margin-top:10px">Prefere falar agora? <a href="https://wa.me/5547992202080?text=${encodeURIComponent('Fiz a avaliação de vitalidade e quero entender o meu resultado')}" target="_blank">Chamar no WhatsApp do Instituto</a></p>
     </div>
 
     <div class="cta-card">
-      <h3>Imprima para guardar</h3>
-      <p>Repita este questionário nos dias 7, 14 e 21 do programa para documentar sua transformação com dados objetivos.</p>
+      <h3>Guarde para comparar</h3>
+      <p>Repita esta avaliação nos dias 7, 14 e 21 e compare as respostas com calma. Mudança boa se vê na vida, não só no número.</p>
       <button class="btn-print" onclick="window.print()">Imprimir resultado</button>
     </div>
 
-    <p class="disclaimer">Este instrumento tem finalidade educacional e de autoconhecimento. Não substitui avaliação médica ou nutricional individualizada. © NeuroReset Metabólico 21D</p>
+    <p class="disclaimer">Esta avaliação é educativa e não faz diagnóstico. Não substitui consulta médica. Dr. Amilton Silva Júnior, neurologista e neurocirurgião, CRM-SC 9118, RQE Neurologia 6114 e RQE Neurocirurgia 6113. © NeuroReset Metabólico 21D</p>
   `;
 
   goTo('screen-result');
@@ -780,37 +801,23 @@ const FORM_URL = 'https://forms.gle/NFovzguCEpRHFBvw5';
 
 function registrar(total, nivel) {
   const nome = document.getElementById('reg-nome')?.value.trim();
+  const whatsapp = document.getElementById('reg-whatsapp')?.value.trim();
   const email = document.getElementById('reg-email')?.value.trim();
-  if (!nome || !email) {
-    alert('Por favor, preencha seu nome e e-mail para registrar.');
-    return;
-  }
-  const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if (!emailValido) {
-    alert('Por favor, insira um e-mail válido.');
-    return;
-  }
-  const btn = document.querySelector('.btn-register');
-  if (btn) { btn.disabled = true; btn.textContent = 'Registrando...'; }
-
+  const consentiu = document.getElementById('reg-consentimento')?.checked;
+  if (!nome || !whatsapp) { alert('Preencha seu nome e seu WhatsApp para a equipe falar com você.'); return; }
+  if (!consentiu) { alert('Marque a autorização para guardarmos suas respostas e entrarmos em contato.'); return; }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Confira o e-mail, por favor, ou deixe o campo vazio.'); return; }
   const hoje = new Date().toLocaleDateString('pt-BR');
-  const params = new URLSearchParams({
-    nome, email,
-    pontuacao: total,
-    nivel,
-    data: hoje,
-    dia: 'Dia 0 (início)'
-  });
-
-  if (FORM_URL && FORM_URL !== 'https://forms.gle/GoNP7fYcwBQ9JY8L9') {
+  if (email && FORM_URL) {
+    const params = new URLSearchParams({ nome, email, pontuacao: total, nivel, data: hoje, dia: 'Dia 0 (início)' });
     window.open(`${FORM_URL}?${params.toString()}`, '_blank');
   }
-
+  const msg = encodeURIComponent(`Olá! Fiz a avaliação de vitalidade. Meu nome é ${nome} e quero entender o meu resultado.`);
   const card = document.getElementById('reg-card');
   if (card) {
     card.innerHTML = `<div class="reg-success">
-      <p>✓ Resultado registrado com sucesso!</p>
-      <small>${nome} · ${email} · Pontuação: ${total} · ${hoje}</small>
+      <p>Recebido, ${nome}. Obrigado pela confiança.</p>
+      <small>${email ? 'O resultado mais completo chega pelo seu e-mail. ' : ''}Para adiantar a conversa, <a href="https://wa.me/5547992202080?text=${msg}" target="_blank">chame a equipe no WhatsApp</a>.</small>
     </div>`;
   }
 }
